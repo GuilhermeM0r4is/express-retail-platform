@@ -76,11 +76,6 @@ class Erp implements Serializable {
             throw new InvalidProductException(name);
         }
 
-        /*for (Product p: _products.values()) {
-            if (p.getName().equals(name)) {
-                throw new DuplicateProductException(name);
-            }
-        }*/
         ImportedProduct impP = new ImportedProduct(name, category, basePrice, baseDeliveryTime,
                                                    tax, country);
         _products.put(impP.getId(), impP);
@@ -105,11 +100,6 @@ class Erp implements Serializable {
             throw new InvalidProductException(name);
         }
 
-        /*for (Product p: _products.values()) {
-            if (p.getName().equals(name)) {
-                throw new DuplicateProductException(name);
-            }
-        }*/
         NationalProduct natP = new NationalProduct(name, category, basePrice, baseDeliveryTime);
         _products.put(natP.getId(), natP);
         return natP.getId();
@@ -207,11 +197,6 @@ class Erp implements Serializable {
             throw new InvalidCompanyException(name);
         }
 
-        /*for (Company c: _companies.values()) {
-            if (c.getName().equals(name)) {
-                throw new DuplicateCompanyException(name);
-            }
-        } */
         Company c = new Company(name);
         _companies.put(c.getId(), c);
         return c.getId();

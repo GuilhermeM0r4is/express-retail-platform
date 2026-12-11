@@ -9,7 +9,6 @@ import java.util.Locale;
  * The system keeps a registation of all clients, they display thier identifier(email), their
  * name and total amount spent in purchases.
  */
-
 public class Client implements Serializable {
 
     @java.io.Serial
@@ -17,16 +16,12 @@ public class Client implements Serializable {
 
     //attributes
     private final String _name;
-
     private final String _email;
-
     private final double _totalSpent = 0.0;
-
     private final Map<Integer, Basket> _baskets = new HashMap<>();
 
     /**
      * Class constructor.
-     *
      * @param name String containing the name of the client;
      * @param email String containing the id of the client;
      */
@@ -37,7 +32,6 @@ public class Client implements Serializable {
 
     /**
      * Getter for the clients name.
-     *
      * @return the client's name;
      */
     public String getName() {
@@ -46,7 +40,6 @@ public class Client implements Serializable {
 
     /**
      * Getter for the client's email address.
-     *
      * @return the client's email;
      */
     public String getEmail() {
@@ -55,7 +48,6 @@ public class Client implements Serializable {
 
     /**
      * Getter for the total amount spent by the client in purchases.
-     *
      * @return the total amount spent;
      */
     public double getTotalSpent() {
@@ -65,7 +57,6 @@ public class Client implements Serializable {
     /**
      * Returns a string representation of the client formatted as:
      * email - name - totalSpent.
-     *
      * @return the formatted string representation of the client;
      */
     @Override
@@ -75,9 +66,8 @@ public class Client implements Serializable {
 
     /**
      * Checks whether the client already has a basket associated with the given company.
-     *
      * @param company the company to check for an existing basket;
-     * @return {@code true} if a basket exists for the company, {@code false} otherwise;
+     * @return true if a basket exists for the company, false otherwise;
      */
     boolean hasBasketFor(Company company) {
         return _baskets.containsKey(company.getId());
@@ -85,7 +75,6 @@ public class Client implements Serializable {
 
     /**
      * Getter for the basket through a company.
-     *
      * @param company the basket company;
      * @return the basket from the designated company;
      */

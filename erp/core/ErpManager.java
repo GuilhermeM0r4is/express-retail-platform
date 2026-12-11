@@ -7,12 +7,10 @@ import java.util.List;
 /**
  * The façade of the ERP core: the single entry point through which the
  * application interacts with the domain.
- *
- * <p><b>Façade</b> pattern.</p>
  */
 public class ErpManager {
 
-    /** The object doing all the actual work. */
+    // The object doing all the actual work.
     private Erp _erp = new Erp();
     private String _filename;
     private boolean _changed;   // dirty flag that assures app changes
@@ -43,8 +41,8 @@ public class ErpManager {
     * @throws IOException if there is some error while serializing the state of the network to disk.
     **/
     public void save() throws MissingFileAssociationException, IOException {
-        //nothing to save
-        if (!_changed) {
+
+        if (!_changed) {    //nothing to save
             return;
         }
 
@@ -72,6 +70,7 @@ public class ErpManager {
     * @throws IOException if there is some error while serializing the state of the network to disk.
     **/
     public void saveAs(String filename) throws IOException {
+
         //to restore _filename if something goes wrong
         String previousFile = _filename;
         boolean previousChanged = _changed;
@@ -226,9 +225,7 @@ public class ErpManager {
 
     /**
      * Registers a new Company by its name, sends to Erp.
-     *
      * @param name A name to give to the new company.
-     *
      * @return id The new registered Company Id.
      */
     public int registerCompany(String name) throws InvalidCompanyException {
@@ -260,7 +257,6 @@ public class ErpManager {
 
     /**
      * Shows a list of all clients in a company, sends to Erp.
-     *
      * @return A list of all clients inside a company in the system in String format;
      * @throws UnknownCompanyException if the company with given id doesn't exist in system.
      */
@@ -270,7 +266,6 @@ public class ErpManager {
 
     /**
      * Shows a list of all products in a company, sends to Erp.
-     *
      * @return A list of all products inside a company in the system;
      * @throws UnknownCompanyException if the company with given id doesn't exist in system.
      */
@@ -292,7 +287,6 @@ public class ErpManager {
 
     /**
      * Returns a Client object from the system, given its email, sends to Erp.
-     *
      * @param email The email of the client to retrieve;
      * @return The Client object associated with the given email;
      */
@@ -352,7 +346,6 @@ public class ErpManager {
 
     /**
      * Advances N days, one day at a time, does nothing if days are negative since it can only advance.
-     *
      * @param days the days to advance the current date;
      */
     public void advanceDate(int days) {
@@ -363,7 +356,6 @@ public class ErpManager {
 
     /**
      * Registers a Shipping Rate, sends to Erp.
-     *
      * @param
      */
     public void registerShippingRate() {

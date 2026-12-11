@@ -106,7 +106,6 @@ public class Company implements Serializable {
     /**
      * Assures that in case ids are already defined, we can easily just update the nextId
      * counter to match them, keeping the app flow going.
-     *
      * @param nextId A given id that we have to use and update the current one.
      */
     public static void setNextId(int nextId) {
