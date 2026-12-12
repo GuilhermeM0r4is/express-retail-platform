@@ -337,13 +337,11 @@ public class ErpManager {
         _changed = true;
     }
 
-    /**
-     * Returns the current date.
-     */
+    /** Returns the current date. */
     public int currentDate() {
         return _erp.currentDate();
     }
-
+    
     /**
      * Advances N days, one day at a time, does nothing if days are negative since it can only advance.
      * @param days the days to advance the current date;

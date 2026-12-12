@@ -8,9 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The whole ERP system: holds all the state and the domain logic.
- */
+/** The whole ERP system: holds all the state and the domain logic. */
 class Erp implements Serializable {
 
     @java.io.Serial
@@ -21,6 +19,7 @@ class Erp implements Serializable {
     private final Map<Integer, Company> _companies = new HashMap<>();
     private final Map<Integer, Product> _products = new HashMap<>();
     private final Map<String, Client> _clients = new HashMap<>();
+    private final Map<Integer, Purchase> _purchases = new HashMap<>();
 
     //used for advancing or showing the date
     private final Date _date = new Date();
@@ -49,10 +48,10 @@ class Erp implements Serializable {
      * Synchronizes static ID generators with the highest existing IDs in the domain.
      */
     void syncNextIds() {
-        int maxProductId = _products.keySet().stream().mapToInt(Integer::intValue).max().orElse(0);
-        int maxCompanyId = _companies.keySet().stream().mapToInt(Integer::intValue).max().orElse(0);
-        Product.setNextId(maxProductId + 1);
-        Company.setNextId(maxCompanyId + 1);
+        int maxProductId = _products.keySet().stream().mapToInt(Integer::intValue).max().orElse(1);
+        int maxCompanyId = _companies.keySet().stream().mapToInt(Integer::intValue).max().orElse(1);
+        Product.setNextId(maxProductId);
+        Company.setNextId(maxCompanyId);
     }
 
     /**
@@ -375,9 +374,19 @@ class Erp implements Serializable {
         return _date.getCurrentDate();
     }
 
-    /** Advances N days, one day at a time, does nothing if days are negative since it can only advance.
+    /** Advances a day while sending notifications to all purchases registered */
+    private void nextDay() {
+        _date.advanceDate();
+        int today = _date.currentDate();
+
+        for (Purchase purchase: _purchases.values()) {
+            purchase.checkDeliveries(today);
+        }
+    }
+
+    /**
+     * Advances N days, one day at a time, does nothing if days are negative since it can only advance.
      * Returns true if it advanced.
-     *
      * @param days the days to advance the current date;
     */
     boolean advanceDate(int days) {
@@ -386,15 +395,6 @@ class Erp implements Serializable {
         for (int i = 0; i < days; i++)
             nextDay();
         return true;
-    }
-
-    /**
-     * Saves the next day as a new date (mainly build for later order class changes)
-     */
-    private void nextDay() {
-        _date.advanceDate();
-        // order code parts, only for the last instalment
-
     }
 
     /**

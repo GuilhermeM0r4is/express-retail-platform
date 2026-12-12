@@ -19,6 +19,7 @@ public class Client implements Serializable {
     private final String _email;
     private final double _totalSpent = 0.0;
     private final Map<Integer, Basket> _baskets = new HashMap<>();
+    private NotificationDelivery _notificationDelivery = new DefaultNotificationDelivery();
 
     /**
      * Class constructor.
@@ -80,5 +81,31 @@ public class Client implements Serializable {
      */
     Basket getBasketFor(Company company) {
         return _baskets.computeIfAbsent(company.getId(), id -> new Basket(this, company));
+    }
+
+    /**
+     * Allows changes in notification mechanism in the future.
+     * @param delivery A given delivery the client has;
+     */
+    public void setNotificationDelivery(NotificationDelivery delivery) {
+        if (delivery != null) {
+            _notificationDelivery = delivery;
+        }
+    }
+
+    /**
+     * Called by ErpManager when there's a delivery event.
+     * @param notification A notification to deliver;
+     */
+    public void notify(Notification notification) {
+        _notificationDelivery.deliver(notification);
+    }
+
+    /**
+     * Shows all notifications a client has, clearing them afterwards like intended.
+     * @return A list of Notifications the client has;
+     */
+    public List<Notification> getNotifications() {
+        return _notificationDelivery.getAndClearNotifications();
     }
 }

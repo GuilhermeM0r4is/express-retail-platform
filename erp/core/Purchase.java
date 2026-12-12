@@ -10,6 +10,7 @@ import java.util.List;
  * always made by a single customer from a single company on a specific date.
  */
 public class Purchase implements Serializable {
+
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
@@ -19,6 +20,7 @@ public class Purchase implements Serializable {
     private final Client _client;
     private final Company _company;
     private final List<PurchaseLine> _lines;
+    private final List<Order> _orders = new ArrayList<>();
 
     /** Class constructor.
      *
@@ -73,8 +75,9 @@ public class Purchase implements Serializable {
      */
     public double getItemsCost() {
         double total = 0;
-        for (PurchaseLine line : _lines)
+        for (PurchaseLine line: _lines) {
             total += line.getCost();
+        }
         return total;
     }
 
@@ -83,7 +86,11 @@ public class Purchase implements Serializable {
      * @return the total orders cost.
      */
     public double getOrdersCost() {
-        return 0.0;
+        double total = 0;
+        for (Order order: _orders) {
+            total += order.getPrice();
+        }
+        return total;
     }
 
     /**
@@ -105,5 +112,15 @@ public class Purchase implements Serializable {
                 + " - " + getItemsCost()
                 + " - " + getOrdersCost()
                 + " - " + getTotalCost();
+    }
+
+    /**
+     * Checks all deliveries purchase related.
+     * @param currentDate The current date to check for delivery;
+     */
+    public void checkDeliveries(int currentDate) {
+        for (Order order: _orders) {
+            order.checkDelivery(currentDate, _client);
+        }
     }
 }
