@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,8 @@ class Erp implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
+    private boolean _modified;   // dirty flag that assures app changes
+
     /* we decided to use hashmaps, as most other methods look for ids too, so we can save
        up time, using O(1) searches rather than O(n) during the search loops */
     private final Map<Integer, Company> _companies = new HashMap<>();
@@ -21,14 +24,35 @@ class Erp implements Serializable {
     private final Map<String, Client> _clients = new HashMap<>();
     private final Map<Integer, Purchase> _purchases = new HashMap<>();
 
-    //used for advancing or showing the date
+    // used for advancing or showing the date
     private final Date _date = new Date();
+
+    // the ids of all companies, products, etc to keep the serializable logic
+    private int _nextCompanyId = 1;
+    private int _nextProductId = 1;
+    private int _nextPurchaseId = 1;
 
     /**
      * Class Constructor, is and will stay empty as all the needed
      * variables are already initialized by their own.
      */
     public Erp() {}
+
+    /**
+     * Checks if the erp has a been modified.
+     * @returns true if there are changes to save, false otherwise;
+     */
+    public boolean isModified() {
+        return _modified;
+    }
+
+    /**
+     * Sets the modified value as the boolean given.
+     * @param set A true or false flag to change modified value;
+     */
+    public void setModified(boolean set) {
+        _modified = set;
+    }
 
     /**
     * Read text input file at the beginning of the program and populates the
@@ -42,16 +66,6 @@ class Erp implements Serializable {
     void importFile(String filename) throws UnrecognizedEntryException, IOException {
         //FIXME not sure if we can or should have something here, Erp isnt supposed to work with
         //      file imports, however prof left this method still here for some reason?
-    }
-
-    /**
-     * Synchronizes static ID generators with the highest existing IDs in the domain.
-     */
-    void syncNextIds() {
-        int maxProductId = _products.keySet().stream().mapToInt(Integer::intValue).max().orElse(1);
-        int maxCompanyId = _companies.keySet().stream().mapToInt(Integer::intValue).max().orElse(1);
-        Product.setNextId(maxProductId);
-        Company.setNextId(maxCompanyId);
     }
 
     /**
@@ -75,8 +89,8 @@ class Erp implements Serializable {
             throw new InvalidProductException(name);
         }
 
-        ImportedProduct impP = new ImportedProduct(name, category, basePrice, baseDeliveryTime,
-                                                   tax, country);
+        ImportedProduct impP = new ImportedProduct(_nextProductId++, name, category, basePrice,
+                                                   baseDeliveryTime, tax, country);
         _products.put(impP.getId(), impP);
         return impP.getId();
     }
@@ -99,40 +113,9 @@ class Erp implements Serializable {
             throw new InvalidProductException(name);
         }
 
-        NationalProduct natP = new NationalProduct(name, category, basePrice, baseDeliveryTime);
+        NationalProduct natP = new NationalProduct(_nextProductId++, name, category, basePrice, baseDeliveryTime);
         _products.put(natP.getId(), natP);
         return natP.getId();
-    }
-
-    /** Search criteria supported by searchProducts(). */
-    private static final String[] SEARCH_CRITERIA = { "NOME", "CATEGORIA", "ORIGEM" };
-
-    /**
-     * Returns the available product search criteria.
-     * @return a copy of the criteria array.
-     */
-    String[] searchCriteria() {
-        return SEARCH_CRITERIA.clone();
-    }
-
-    /**
-    * Performs a search for all products inside system based on criterion type and a given term,
-    * compares using all lowercase words as asked in headings. Filters products based on criterion
-    * matching and sorts them, using toString() to showcase.
-    *
-    * @param criterion Type of three possible criterions to search for;
-    * @param term A given String that we assure it's equal to the Product criterion.
-    *
-    * @returns A List containing all products using the toString() showcase.
-    */
-    public List<String> searchProducts(String criterion, String term) {
-        String normalizedTerm = term.toLowerCase();
-
-        return _products.values().stream()
-            .filter(p -> matchesCriterion(p, criterion, normalizedTerm))
-            .sorted(Comparator.comparing(Product::getId))
-            .map(Product::toString)
-            .toList();
     }
 
     /**
@@ -162,33 +145,36 @@ class Erp implements Serializable {
     }
 
     /**
-    * Matches a given criterion for a Product in question, uses a switch case for the three different
-    * possible criterions, and assures comparison. If ORIGEM given, searches ImportedProduct instead.
-    *
-    * @param p A product to check for given criterion and term of search;
-    * @param criterion One of three possible options to check in switch;
-    * @param normalizedTerm A lowercase term to compare with .equals() for the Product one.
-    *
-    * @return true, if the normalizedTerm matches with given Product, false otherwise.
-    */
-    private boolean matchesCriterion(Product p, String criterion, String normalizedTerm) {
+     * Searches a criteria given in the String[] that ProductSearchCriterion options shows.
+     * @returns String[] with all the option Names inside the criterias;
+     */
+    public String[] searchCriteria() {
+        return ProductSearchCriterion.optionNames();
+    }
 
-        return switch (criterion.toUpperCase()) {
-            case "NOME" -> p.getName() != null && p.getName().toLowerCase().equals(normalizedTerm);
+    /**
+     * Searches through the products by the given criterionName looking for a specific term,
+     * checking if it matches, and if so adding to a list of products.
+     *
+     * @param criterionName One of the criterions inside the ProductSearchCriterion enum;
+     * @param term A specific term to look for in one of the possible categories;
+     *
+     * @returns A List containing all products using the toString() showcase.
+     */
+    public List<Product> searchProducts(String criterionName, String term) {
+        ProductSearchCriterion criterion = ProductSearchCriterion.valueOf(criterionName.toUpperCase());
 
-            case "CATEGORIA" -> p.getCategory() != null &&
-                                 p.getCategory().toString().toLowerCase().equals(normalizedTerm);
-
-            case "ORIGEM" -> (p instanceof ImportedProduct imp) && imp.getCountry() != null &&
-                             imp.getCountry().toLowerCase().equals(normalizedTerm);
-
-            default -> false;
-        };
+        return _products.values().stream()
+            .filter(p -> criterion.matches(p, term))
+            .sorted(Comparator.comparing(Product::getId))
+            .map(Product::toString)
+            .toList();
     }
 
     /**
      * Registers a new Company by its name, updating the hashmap.
      * @param name A name to give to the new company.
+     * @returns the id of the company created.
      */
     public int registerCompany(String name) throws InvalidCompanyException {
 
@@ -196,7 +182,7 @@ class Erp implements Serializable {
             throw new InvalidCompanyException(name);
         }
 
-        Company c = new Company(name);
+        Company c = new Company(_nextCompanyId++, name);
         _companies.put(c.getId(), c);
         return c.getId();
     }
@@ -306,6 +292,15 @@ class Erp implements Serializable {
     }
 
     /**
+     * Gets a list of all client notifications by a given email.
+     * @param email A id of a client to search for;
+     * @return A list of all client notifications;
+     */
+    public List<Notification> getClientNotifications(String email) throws UnknownClientException {
+        return getClient(email).getNotifications();
+    }
+
+    /**
      * Returns the basket of a client at a company, creating it empty if it does not exist yet.
      *
      * @param clientId  the id (email) of the client;
@@ -377,7 +372,7 @@ class Erp implements Serializable {
     /** Advances a day while sending notifications to all purchases registered */
     private void nextDay() {
         _date.advanceDate();
-        int today = _date.currentDate();
+        int today = _date.getCurrentDate();
 
         for (Purchase purchase: _purchases.values()) {
             purchase.checkDeliveries(today);

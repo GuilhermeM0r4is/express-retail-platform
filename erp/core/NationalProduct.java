@@ -17,10 +17,10 @@ public class NationalProduct extends Product {
      * @param basePrice Product base price.
      * @param baseDeliveryTime Product base delivery time.
      */
-    public NationalProduct(String name, ProductCategory category, int basePrice,
+    public NationalProduct(int id, String name, ProductCategory category, int basePrice,
                             int baseDeliveryTime) {
 
-        super(name, category, basePrice, baseDeliveryTime);
+        super(id, name, category, basePrice, baseDeliveryTime);
     }
 
     /**

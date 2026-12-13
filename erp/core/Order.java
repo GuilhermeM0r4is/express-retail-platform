@@ -1,4 +1,11 @@
+package erp.core;
+
+import java.io.Serializable;
+
 public class Order {
+
+    @java.io.Serial
+    private static final long serialVersionUID = 202608261200L;
 
     // TO-DO FIXME AND IMPLEMENT THE REST OF ATTRIBUTES AND METHODS
 

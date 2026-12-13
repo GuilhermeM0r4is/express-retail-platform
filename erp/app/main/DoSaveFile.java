@@ -19,20 +19,19 @@ class DoSaveFile extends Command<ErpManager> {
     }
 
     @Override
-    protected final void execute() {
-        saveWithPrompt(_receiver);
-    }
-
-    /** Saves to the associated file; if there is none, asks for a name first. */
-    static void saveWithPrompt(ErpManager manager) {
+    protected final void execute() throws CommandException {
+        if (!_receiver.isModified()) {
+            return;
+        }
         try {
             try {
-                manager.save();
+                _receiver.save();
             } catch (MissingFileAssociationException e) {
-                manager.saveAs(Form.requestString(Prompt.newSaveAs()));
+                String filename = Form.requestString(Prompt.newSaveAs());
+                _receiver.saveAs(filename);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException | MissingFileAssociationException e) {
+            throw new FileOpenFailedException(e);
         }
     }
 }

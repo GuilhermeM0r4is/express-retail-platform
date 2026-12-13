@@ -14,7 +14,6 @@ abstract class Product implements Serializable {
 
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
-    private static int _nextId = 1;   // assures incrementation of id
 
     // class attributes
     private final String _name;
@@ -32,11 +31,10 @@ abstract class Product implements Serializable {
      * @param basePrice the int _basePrice of the product;
      * @param baseDeliveryTime the int _baseDeliveryTime of the product;
     */
-    public Product(String name, ProductCategory category, int basePrice,
+    public Product(int id, String name, ProductCategory category, int basePrice,
                 int baseDeliveryTime) {
 
-        _id = _nextId;
-        _nextId++;
+        _id = id;
         _name = name;
         _category = category;
         _basePrice = basePrice;
@@ -112,12 +110,14 @@ abstract class Product implements Serializable {
     public abstract String type();
     abstract double recommendedPrice();
 
-    // auxiliar functions
-
-    /* Assures that in case ids are already defined, we can easily just
-       update the nextId counter to match them */
-    public static void setNextId(int nextId) {
-        _nextId = nextId;
+    /**
+     * By omission, when searching for a product criterion, if no country is choosen, then
+     * we're looking for a nationalproduct.
+     * @param term The criterion searched for;
+     * @return false, because we're in look for a nationalproduct;
+     */
+    public boolean matchesOrigin(String term) {
+        return false;
     }
 
     /**

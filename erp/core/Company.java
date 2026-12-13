@@ -13,7 +13,6 @@ public class Company implements Serializable {
 
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
-    private static int _nextId = 1;   // assures incrementation of id
 
     // class attributes
     private final String _name;
@@ -25,10 +24,9 @@ public class Company implements Serializable {
      * Constructor class of a product.
      * @param name String containing the company name.
      */
-    public Company(String name) {
+    public Company(int id, String name) {
+        _id = id;
         _name = name;
-        _id = _nextId;
-        _nextId++;
     }
 
     /**
@@ -101,14 +99,5 @@ public class Company implements Serializable {
         newSp.update(quantity, factor);
         _suppliedProducts.add(newSp);
         return true;
-    }
-
-    /**
-     * Assures that in case ids are already defined, we can easily just update the nextId
-     * counter to match them, keeping the app flow going.
-     * @param nextId A given id that we have to use and update the current one.
-     */
-    public static void setNextId(int nextId) {
-        _nextId = nextId;
     }
 }

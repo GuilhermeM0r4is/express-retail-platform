@@ -12,24 +12,26 @@ public class ErpManager {
 
     // The object doing all the actual work.
     private Erp _erp = new Erp();
-    private String _filename;
-    private boolean _changed;   // dirty flag that assures app changes
+    private String _filename = null;
+
+    /** Constructor without arguments for App.java. */
+    public ErpManager() { }
 
     /**
-     * Class constructor, creates a ErpManager.
-     * @param erp An Erp, so ErpManager can work as a façade.
+     * Getter function to check ErpManager dirty flag to see if methods
+     * changed something and now app needs saving.
+     * @return true if something changed, false otherwise.
      */
-    public ErpManager(Erp erp) {
-        _erp = erp;
-        _filename = "";
-        _changed = false;
+    public boolean isModified() {
+        return _erp.isModified();
     }
 
     /**
-     * Constructor without arguments for App.java.
+     * Check if there's already any file associeated with.
+     * @return true if there is, false otherwise.
      */
-    public ErpManager() {
-        this(new Erp());
+    public boolean hasFileAssociation() {
+        return _filename != null && !_filename.isBlank();
     }
 
     /**
@@ -42,22 +44,21 @@ public class ErpManager {
     **/
     public void save() throws MissingFileAssociationException, IOException {
 
-        if (!_changed) {    //nothing to save
+        if (!isModified()) {    //nothing to save
             return;
         }
-
-        if (_filename == null || _filename.trim().isEmpty()) {
+        if (!hasFileAssociation()) {
             throw new MissingFileAssociationException();
         }
 
         // assures the logic behind saving in the RAM memory
         try (ObjectOutputStream out = new ObjectOutputStream(
-                                            new BufferedOutputStream(
-                                            new FileOutputStream(_filename)))) {
-
-            out.writeObject(_erp);   // writes Object Erp into disk
+                                    new BufferedOutputStream(
+                                    new FileOutputStream(_filename)))) {
+            // writes Object Erp into disk
+            out.writeObject(_erp);
+            _erp.setModified(false);
         }
-        _changed = false;
     }
 
 
@@ -65,36 +66,19 @@ public class ErpManager {
     * Saves the serialized application's state into the specified file. The current Erp
     * application is associated to this file.
     *
-    * @param filename the name of the file.
-    * @throws FileNotFoundException if for some reason the file cannot be created or opened.
-    * @throws IOException if there is some error while serializing the state of the network to disk.
+    * @param filename the name of the file;
+    * @throws IOException if there is some error while serializing the state of the network to disk;
+    * @throws MissingFileAssociationException if for some reason the file cannot be created or opened.
     **/
-    public void saveAs(String filename) throws IOException {
-
-        //to restore _filename if something goes wrong
-        String previousFile = _filename;
-        boolean previousChanged = _changed;
+    public void saveAs(String filename) throws IOException, MissingFileAssociationException {
         _filename = filename;
-        _changed = true;
-
-        try {
-            save();
-        } catch (MissingFileAssociationException e) {
-            _filename = previousFile;
-            throw new IOException(e);
-        } catch (IOException e) {
-            _filename = previousFile;
-            _changed = previousChanged;
-            throw e;
-        }
+        save();
     }
 
     /**
-    * Loads the previously serialized application's state as set it as the current Erp
-    * application.
+    * Loads the previously serialized application's state as set it as the current Erp application.
     *
-    * @param filename name of the file containing the serialized application's state
-    *        to load.
+    * @param filename name of the file containing the serialized application's state to load.
     * @throws UnavailableFileException if the specified file does not exist or there is
     *         an error while processing this file.
     **/
@@ -102,11 +86,9 @@ public class ErpManager {
         try (ObjectInputStream in = new ObjectInputStream(
                                     new BufferedInputStream(
                                     new FileInputStream(filename)))) {
-            Erp erp = (Erp) in.readObject();
-            _erp = erp;
-            _erp.syncNextIds();
+            _erp = (Erp) in.readObject();
             _filename = filename;
-            _changed = false;
+            _erp.setModified(false);
         } catch (IOException | ClassNotFoundException e) {
             throw new UnavailableFileException(filename); //exception added
         }
@@ -117,27 +99,12 @@ public class ErpManager {
     * with the domain entities representeed in the import file.
     *
     * @param datafile name of the text input file
-    * @throws ImportFileException if some error happens during the processing of the
-    *         import file.
+    * @throws ImportFileException if some error happens during the processing of the import file.
     */
     public void importFile(String filename) throws ImportFileException {
-        try {
-            Parser parser = new Parser(this);
-            parser.parseFile(filename);
-            _changed = true;
-        }
-        catch (IOException | UnrecognizedEntryException e) {
-            throw new ImportFileException(filename, e);
-        }
-    }
-
-    /**
-     * Getter function to check ErpManager dirty flag to see if methods
-     * changed something and now app needs saving.
-     * @return true if something changed, false otherwise.
-     */
-    public boolean getChanged() {
-        return _changed;
+        _erp.importFile(filename);
+        // The start state doesn't count as changes in system
+        _erp.setModified(false);
     }
 
     /**
@@ -177,7 +144,7 @@ public class ErpManager {
                                         throws InvalidProductException {
 
         int id = _erp.registerImportedProduct(name, basePrice, category, baseDeliveryTime, country, tax);
-        _changed = true;
+        _erp.setModified(true);
         return id;
 
     }
@@ -197,13 +164,21 @@ public class ErpManager {
                                         throws InvalidProductException {
 
         int id = _erp.registerNationalProduct(name, basePrice, category, baseDeliveryTime);
-        _changed = true;
+        _erp.setModified(true);
         return id;
     }
 
     /**
-    * Performs a search for all products inside system based on criterion type and a given term,
-    * sends to Erp.
+     * Returns the product search criteria offered by the domain, sends to Erp.
+     * @return the available search criteria.
+     */
+    public String[] searchCriteria() {
+        return _erp.searchCriteria();
+    }
+
+    /**
+    * Performs a search for all products inside system based on criterion type and a
+    * given term, sends to Erp.
     *
     * @param criterion Type of three possible criterions to search for;
     * @param term A given String that we assure it's equal to the Product criterion.
@@ -215,23 +190,13 @@ public class ErpManager {
     }
 
     /**
-     * Returns the product search criteria offered by the domain, sends to Erp.
-     * @return the available search criteria.
-     */
-    public String[] searchCriteria() {
-        return _erp.searchCriteria();
-    }
-
-
-    /**
      * Registers a new Company by its name, sends to Erp.
      * @param name A name to give to the new company.
      * @return id The new registered Company Id.
      */
     public int registerCompany(String name) throws InvalidCompanyException {
-
         int id = _erp.registerCompany(name);
-        _changed = true;
+        _erp.setModified(true);
         return id;
     }
 
@@ -282,7 +247,7 @@ public class ErpManager {
     public void registerClient(String name, String email) throws InvalidClientException,
                                 DuplicateClientException {
         _erp.registerClient(name, email);
-        _changed = true;
+        _erp.setModified(true);
     }
 
     /**
@@ -303,6 +268,21 @@ public class ErpManager {
     }
 
     /**
+     * Gets a list of all client notifications by a given email.
+     * @param email A id of a client to search for;
+     * @return A list of all client notifications;
+     * @throws UnknownClientException if the client is not found.
+     */
+    public List<String> showClientNotifications(String email) throws UnknownClientException {
+        List<Notification> notifications = _erp.getClientNotifications(email);
+
+        if (!notifications.isEmpty()) {
+            _erp.setModified(true);     // Reading notifications clears them from system
+        }
+        return notifications.stream().map(Notification::toString).toList();
+    }
+
+    /**
      * Returns the information that the basket currently contains about it's client and company.
      *
      * @param clientId the id of the client;
@@ -313,7 +293,7 @@ public class ErpManager {
         boolean existed = _erp.hasBasket(clientId, companyId);
         Basket basket = _erp.getBasket(clientId, companyId);
         if (!existed) {
-            _changed = true;
+            _erp.setModified(true);
         }
         return basket;
     }
@@ -332,23 +312,22 @@ public class ErpManager {
     */
     public void updateStock(int companyId, int productId, int units, double factor)
         throws UnknownCompanyException, UnknownProductException, InventoryChangeFailedException {
-
         _erp.updateStock(companyId, productId, units, factor);
-        _changed = true;
+        _erp.setModified(true);
     }
 
     /** Returns the current date. */
     public int currentDate() {
         return _erp.currentDate();
     }
-    
+
     /**
      * Advances N days, one day at a time, does nothing if days are negative since it can only advance.
      * @param days the days to advance the current date;
      */
     public void advanceDate(int days) {
         if (_erp.advanceDate(days)) {
-            _changed = true;
+            _erp.setModified(true);
         }
     }
 

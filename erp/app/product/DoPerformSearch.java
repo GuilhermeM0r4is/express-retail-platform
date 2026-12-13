@@ -1,8 +1,7 @@
 package erp.app.product;
 
-import java.util.List;
-
 import erp.core.ErpManager;
+import erp.core.Product;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.forms.Form;
 
@@ -18,15 +17,17 @@ class DoPerformSearch extends Command<ErpManager> {
     @Override
     protected final void execute() {
 
-        String criterion = Form.requestOption(Prompt.searchCriterion(), _receiver.searchCriteria());
-        String term = Form.requestString(Prompt.searchTerm());
+        Form form = new Form();
+        form.addOptionField("criterion", Prompt.searchCriterion(), _receiver.getSearchCriteria());
+        form.addStringField("term", Prompt.searchTerm());
+        form.parse();
 
-        List<String> results = _receiver.searchProducts(criterion, term);
-        if (!results.isEmpty()) {
-            for (String line : results) {
-                _display.addLine(line);
-            }
-            _display.display();
+        String criterion = form.optionField("criterion");
+        String term = form.stringField("term");
+
+        for (Product product: _receiver.searchProducts(criterion, term)) {
+            _display.addLine(product.toString());
         }
+        _display.display();
     }
 }

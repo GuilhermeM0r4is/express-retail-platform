@@ -3,7 +3,7 @@ package erp.app.main;
 import erp.app.exception.FileOpenFailedException;
 import erp.core.ErpManager;
 import erp.core.exception.UnavailableFileException;
-import pt.tecnico.uilib.forms.Form; 
+import pt.tecnico.uilib.forms.Form;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
 
@@ -20,15 +20,18 @@ class DoOpenFile extends Command<ErpManager> {
 
     @Override
     protected final void execute() throws CommandException {
-        String filename = stringField("filename");
-
-        if (_receiver.getChanged() && Form.confirm(Prompt.saveBeforeExit())) {
-        DoSaveFile.saveWithPrompt(_receiver);
-        }
-
         try {
+            if (_receiver.isModified() && Form.confirm(Prompt.saveBeforeExit())) {
+                try {
+                    _receiver.save();
+                } catch (MissingFileAssociationException e) {
+                    String saveFilename = Form.requestString(Prompt.newSaveAs());
+                    _receiver.saveAs(saveFilename);
+                }
+            }
+            String filename = Form.requestString(Prompt.openFile());
             _receiver.load(filename);
-        } catch (UnavailableFileException e) {
+        } catch (UnavailableFileException | IOException | MissingFileAssociationException e) {
             throw new FileOpenFailedException(e);
         }
     }

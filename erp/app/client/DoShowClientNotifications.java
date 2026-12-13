@@ -21,7 +21,7 @@ class DoShowClientNotifications extends Command<ErpManager> {
         String email = Form.requestString(Prompt.clientId());
         try {
             // only works if client does have notifications to show
-            for (Notification notification: _receiver.getClientNotifications(email)) {
+            for (Notification notification: _receiver.showClientNotifications(email)) {
                 _display.addLine(notification.toString());
             }
             _display.display();

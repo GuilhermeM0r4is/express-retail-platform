@@ -23,10 +23,10 @@ public class ImportedProduct extends Product {
      * @param tax Customs tax value.
      * @param country Country of origin.
      */
-    public ImportedProduct(String name, ProductCategory category, int basePrice,
+    public ImportedProduct(int id, String name, ProductCategory category, int basePrice,
                                 int baseDeliveryTime, double tax, String country) {
 
-        super(name, category, basePrice, baseDeliveryTime);
+        super(id, name, category, basePrice, baseDeliveryTime);
         _tax = tax;
         _country = country;
     }
@@ -72,5 +72,15 @@ public class ImportedProduct extends Product {
     @Override
     public String type() {
         return "IMPORTADO";
+    }
+
+    /**
+     * Assures that a product is correspondent to searched term, to allow possibility to add
+     * new criterias in the future with addOptionField.
+     * @term The country to search and match with;
+     */
+    @Override
+    public boolean matchesOrigin(String term) {
+        return _country.equalsIgnoreCase(term);
     }
 }
