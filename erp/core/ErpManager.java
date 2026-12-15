@@ -186,7 +186,7 @@ public class ErpManager {
     * @returns A List containing all products using the toString() showcase.
     */
     public List<String> searchProducts(String criterion, String term) {
-        return _erp.searchProducts(criterion, term);
+        return _erp.searchProducts(criterion, term).stream().map(Product::toString).toList();
     }
 
     /**
@@ -332,10 +332,34 @@ public class ErpManager {
     }
 
     /**
-     * Registers a Shipping Rate, sends to Erp.
+     * 
+     */
+    public List<String> modalities() { 
+        return _erp.getModalities(); 
+    }
+
+    /**
+     * 
+     */
+    public List<String> services() { 
+        return _erp.getServices(); 
+    }
+
+    /**
+     * 
+     * 
      * @param
      */
-    public void registerShippingRate() {
-        //FIXME implement logic here
+    public String showPurchase(int id) throws UnknownPurchaseException {
+        return _erp.getPurchase(id).toString();   
+    }
+
+    /**
+     * 
+     * 
+     * @param
+     */
+    public List<String> showPurchases() {
+        return _erp.getPurchases().stream().map(Purchase::toString).toList();
     }
 }

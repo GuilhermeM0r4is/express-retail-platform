@@ -22,7 +22,8 @@ class Erp implements Serializable {
     private final Map<Integer, Company> _companies = new HashMap<>();
     private final Map<Integer, Product> _products = new HashMap<>();
     private final Map<String, Client> _clients = new HashMap<>();
-    private final Map<Integer, Purchase> _purchases = new HashMap<>();
+    private final Map<Integer, Purchase> _purchases = new TreeMap<>();
+    private final Map<String, ShippingRate> _rates = new LinkedHashMap<>();
 
     // used for advancing or showing the date
     private final Date _date = new Date();
@@ -167,7 +168,6 @@ class Erp implements Serializable {
         return _products.values().stream()
             .filter(p -> criterion.matches(p, term))
             .sorted(Comparator.comparing(Product::getId))
-            .map(Product::toString)
             .toList();
     }
 
@@ -398,6 +398,56 @@ class Erp implements Serializable {
      * @param
      */
     public void registerShippingRate() {
-        //FIXME implement logic here
+        _rates.put(modality, new ShippingRate(modality, cost, days));
+    }
+
+    /**
+     * Returns a list of all shipping modalities in the system.
+     *
+     * @param
+     */
+    List<String> getModalities() { 
+        return List.copyOf(_rates.keySet()); 
+    }
+
+    /**
+     * Returns a list of all shipping rates in the system.
+     *
+     * @param
+     */
+    List<String> getServices() { 
+        return ServiceCatalog.keys(); 
+    }
+
+    /**
+     * Creates a new ExtraService instance based on the given key.
+     *
+     * @param key The key of the service to create.
+     * @return The created ExtraService instance.
+     * @throws UnknownServiceException If the service key is not recognized.
+     */
+    ExtraService createService(String key) throws UnknownServiceException {
+        return ServiceCatalog.create(key);
+    } 
+
+
+    /**
+     * Returns the purchase id.
+     * 
+     * @param
+     */
+    Purchase getPurchase(int id) throws UnknownPurchaseException {
+        Purchase p = _purchases.get(id);
+        if (p == null) throw new UnknownPurchaseException(id);
+        return p;
+    }
+
+    /**
+     * Returns a list of all purchases values.
+     * 
+     * @param
+     */
+    List<Purchase> getPurchases() { 
+        return List.copyOf(_purchases.values()); 
     }
 }
