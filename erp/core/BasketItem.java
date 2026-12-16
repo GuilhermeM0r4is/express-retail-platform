@@ -1,21 +1,21 @@
 package erp.core;
- 
+
 import java.io.Serializable;
 import java.util.Locale;
- 
+
 /**
  * One line of a basket: a product supplied by the basket's company and the
  * quantity the client intends to buy. The prices shown are always the company's
  * current selling price; they are only fixed when the basket is checked out.
  */
 public class BasketItem implements Serializable {
- 
+
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
- 
+
     private final SuppliedProduct _supplied;
     private int _quantity;
- 
+
     /**
      * Class constructor.
      * @param supplied the company's supply entry for the product.
@@ -25,7 +25,7 @@ public class BasketItem implements Serializable {
         _supplied = supplied;
         _quantity = quantity;
     }
- 
+
     /**
      * Getter for the company's supply entry of this item.
      * @return the supplied product.
@@ -33,7 +33,7 @@ public class BasketItem implements Serializable {
     SuppliedProduct getSupplied() {
         return _supplied;
     }
- 
+
     /**
      * Getter for the product of this item.
      * @return the product.
@@ -41,7 +41,7 @@ public class BasketItem implements Serializable {
     Product getProduct() {
         return _supplied.getProduct();
     }
- 
+
     /**
      * Getter for the item quantity.
      * @return the quantity.
@@ -49,7 +49,7 @@ public class BasketItem implements Serializable {
     int getQuantity() {
         return _quantity;
     }
- 
+
     /**
      * Updates the item quantity by adding the given delta.
      * @param q the quantity delta to add (may be positive or negative).
@@ -59,7 +59,7 @@ public class BasketItem implements Serializable {
         _quantity += q;
         return _quantity;
     }
- 
+
     /**
      * Checks whether the company still has enough units for this item.
      * Used at checkout, since the basket never reserves inventory.
@@ -68,7 +68,7 @@ public class BasketItem implements Serializable {
     boolean hasEnoughStock() {
         return _quantity <= _supplied.getUnits();
     }
- 
+
     /**
      * Current selling price of the product at the basket's company.
      * @return the unit price (already rounded by SuppliedProduct).
@@ -76,7 +76,7 @@ public class BasketItem implements Serializable {
     double getUnitPrice() {
         return _supplied.price();
     }
- 
+
     /**
      * Computes the total cost of this item (unit price multiplied by quantity).
      * @return the total cost of the item.
@@ -84,7 +84,7 @@ public class BasketItem implements Serializable {
     double getCost() {
         return getUnitPrice() * _quantity;
     }
- 
+
     /**
      * Returns a string representation of the item formatted as:
      * id - name - quantity - unit price - cost.

@@ -102,7 +102,11 @@ public class ErpManager {
     * @throws ImportFileException if some error happens during the processing of the import file.
     */
     public void importFile(String filename) throws ImportFileException {
-        _erp.importFile(filename);
+        try {
+            new Parser(this).parseFile(filename);
+        } catch (IOException | UnrecognizedEntryException e) {
+            throw new ImportFileException(filename, e);
+        }
         // The start state doesn't count as changes in system
         _erp.setModified(false);
     }
@@ -332,32 +336,135 @@ public class ErpManager {
     }
 
     /**
+     * Registers a shipping modality (used by the Parser for RATE lines).
      * 
+     * @param modality the name of the modality;
+     * @param cost the shipping fee;
+     * @param days the transport time, in days;
      */
-    public List<String> modalities() { 
-        return _erp.getModalities(); 
+    void registerShippingRate(String modality, int cost, int days) {
+        _erp.registerShippingRate(modality, cost, days);
+        _erp.setModified(true);
+    }
+
+    // ---------------------------------------------------------------- basket
+
+    /**
+     * The split strategies a basket can use.
+     * 
+     * @return the strategy keys;
+     */
+    public List<String> splitStrategies() {
+        return _erp.getSplitStrategies();
     }
 
     /**
+     * The modalities with a rate defined.
      * 
+     * @return the modality names;
      */
-    public List<String> services() { 
-        return _erp.getServices(); 
+    public List<String> modalities() {
+        return _erp.getModalities();
     }
 
     /**
+     * The extra services a basket can add.
      * 
+     * @return the service keys;
+     */
+    public List<String> services() {
+        return _erp.getServices();
+    }
+
+    /**
+     * Changes the quantity of a product in a basket.
+     *
+     * @param basket the basket;
+     * @param productId the id of the product;
+     * @param amount the units to add (positive) or remove (negative);
+     * @return the resulting quantity (0 if the product was removed);
+     */
+    public int changeBasketProduct(Basket basket, int productId, int amount)
+            throws UnknownProductException, UnsuppliedProductException,
+                   ProductNotInBasketException, InsufficientInventoryException {
+        int quantity = _erp.changeBasketProduct(basket, productId, amount);
+        _erp.setModified(true);
+        return quantity;
+    }
+
+    /**
+     * Sets the split strategy of a basket.
      * 
-     * @param
+     * @param basket the basket;
+     * @param strategy the strategy key;
+     */
+    public void setSplitStrategy(Basket basket, String strategy) throws UnknownStrategyException {
+        _erp.setSplitStrategy(basket, strategy);
+        _erp.setModified(true);
+    }
+
+    /**
+     * Sets the shipping modality of a basket.
+     * 
+     * @param basket the basket;
+     * @param modality the modality name;
+     */
+    public void setModality(Basket basket, String modality) throws UnknownShippingRateException {
+        _erp.setModality(basket, modality);
+        _erp.setModified(true);
+    }
+
+    /**
+     * Adds an extra service to a basket.
+     * 
+     * @param basket the basket;
+     * @param service the service key;
+     */
+    public void addService(Basket basket, String service) throws UnknownServiceException {
+        _erp.addService(basket, service);
+        _erp.setModified(true);
+    }
+
+    /**
+     * Shows a basket: its summary line followed by its lines.
+     * 
+     * @param basket the basket;
+     * @return the basket in text form;
+     */
+    public String showBasket(Basket basket) {
+        return basket.toString();
+    }
+
+    /**
+     * Turns a basket into a purchase.
+     * 
+     * @param basket the basket;
+     * @return the new purchase, in the detailed format;
+     * @throws InsufficientInventoryException if some product ran out (no effect);
+     */
+    public String checkout(Basket basket) throws InsufficientInventoryException {
+        Purchase purchase = _erp.checkout(basket);
+        _erp.setModified(true);
+        return purchase.toDetailedString();
+    }
+
+    // ---------------------------------------------------------------- purchases
+
+    /**
+     * Shows a purchase in detail, with its orders.
+     * 
+     * @param id the purchase id;
+     * @return the purchase in the detailed format;
+     * @throws UnknownPurchaseException if there is no such purchase;
      */
     public String showPurchase(int id) throws UnknownPurchaseException {
-        return _erp.getPurchase(id).toString();   
+        return _erp.getPurchase(id).toDetailedString();
     }
 
     /**
+     * Shows all purchases, sorted by id, in the short format.
      * 
-     * 
-     * @param
+     * @return the purchases;
      */
     public List<String> showPurchases() {
         return _erp.getPurchases().stream().map(Purchase::toString).toList();

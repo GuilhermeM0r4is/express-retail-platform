@@ -1,13 +1,13 @@
 package erp.core;
 
 import erp.core.exception.*;
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 /** The whole ERP system: holds all the state and the domain logic. */
 class Erp implements Serializable {
@@ -22,7 +22,9 @@ class Erp implements Serializable {
     private final Map<Integer, Company> _companies = new HashMap<>();
     private final Map<Integer, Product> _products = new HashMap<>();
     private final Map<String, Client> _clients = new HashMap<>();
+    // TreeMap: purchases are listed, and their deliveries checked, by id
     private final Map<Integer, Purchase> _purchases = new TreeMap<>();
+    // LinkedHashMap: modalities are offered in the order they were imported
     private final Map<String, ShippingRate> _rates = new LinkedHashMap<>();
 
     // used for advancing or showing the date
@@ -53,20 +55,6 @@ class Erp implements Serializable {
      */
     public void setModified(boolean set) {
         _modified = set;
-    }
-
-    /**
-    * Read text input file at the beginning of the program and populates the
-    * the state of this application with the domain entities represented in the text file.
-    *
-    * @param filename name of the text input file to process
-    *
-    * @throws UnrecognizedEntryException if some entry is not correct
-    * @throws IOException if there is an IO erro while processing the text file
-    */
-    void importFile(String filename) throws UnrecognizedEntryException, IOException {
-        //FIXME not sure if we can or should have something here, Erp isnt supposed to work with
-        //      file imports, however prof left this method still here for some reason?
     }
 
     /**
@@ -160,7 +148,7 @@ class Erp implements Serializable {
      * @param criterionName One of the criterions inside the ProductSearchCriterion enum;
      * @param term A specific term to look for in one of the possible categories;
      *
-     * @returns A List containing all products using the toString() showcase.
+     * @returns A List containing all products found, sorted by id.
      */
     public List<Product> searchProducts(String criterionName, String term) {
         ProductSearchCriterion criterion = ProductSearchCriterion.valueOf(criterionName.toUpperCase());
@@ -313,6 +301,7 @@ class Erp implements Serializable {
             throws UnknownClientException, UnknownCompanyException {
         Client client = getClient(clientId);
         Company company = getCompany(companyId);
+        company.addClient(client);      // opening a basket counts as interacting
         return client.getBasketFor(company);
     }
 
@@ -392,62 +381,145 @@ class Erp implements Serializable {
         return true;
     }
 
+    // ---------------------------------------------------------------- shipping rates
+
     /**
-     * Registers a Shipping Rate from the given parameters.
+     * Registers (or redefines) a shipping modality.
      *
-     * @param
+     * @param modality the name of the modality;
+     * @param cost the shipping fee;
+     * @param days the transport time, in days;
      */
-    public void registerShippingRate() {
+    void registerShippingRate(String modality, int cost, int days) {
         _rates.put(modality, new ShippingRate(modality, cost, days));
     }
 
     /**
-     * Returns a list of all shipping modalities in the system.
-     *
-     * @param
-     */
-    List<String> getModalities() { 
-        return List.copyOf(_rates.keySet()); 
-    }
-
-    /**
-     * Returns a list of all shipping rates in the system.
-     *
-     * @param
-     */
-    List<String> getServices() { 
-        return ServiceCatalog.keys(); 
-    }
-
-    /**
-     * Creates a new ExtraService instance based on the given key.
-     *
-     * @param key The key of the service to create.
-     * @return The created ExtraService instance.
-     * @throws UnknownServiceException If the service key is not recognized.
-     */
-    ExtraService createService(String key) throws UnknownServiceException {
-        return ServiceCatalog.create(key);
-    } 
-
-
-    /**
-     * Returns the purchase id.
+     * The names of all modalities with a rate defined.
      * 
-     * @param
+     * @return the modality names, in import order;
+     */
+    List<String> getModalities() {
+        return List.copyOf(_rates.keySet());
+    }
+
+    /**
+     * Returns the rate of a modality.
+     * 
+     * @param modality the name of the modality;
+     * @return the rate;
+     * @throws UnknownShippingRateException if no rate is defined for it;
+     */
+    ShippingRate getShippingRate(String modality) throws UnknownShippingRateException {
+        ShippingRate rate = _rates.get(modality);
+        if (rate == null) {
+            throw new UnknownShippingRateException(modality);
+        }
+        return rate;
+    }
+
+    // ---------------------------------------------------------------- basket options
+
+    /**
+     * The keys of all split strategies.
+     * 
+     * @return the strategy keys;
+     */
+    List<String> getSplitStrategies() {
+        return StrategyCatalog.keys();
+    }
+
+    /**
+     * The keys of all extra services.
+     * 
+     * @return the service keys;
+     */
+    List<String> getServices() {
+        return ServiceCatalog.keys();
+    }
+
+    /**
+     * Changes the quantity of a product in a basket.
+     *
+     * @param basket the basket;
+     * @param productId the id of the product;
+     * @param amount the units to add (positive) or remove (negative);
+     * @return the resulting quantity (0 if the product was removed);
+     */
+    int changeBasketProduct(Basket basket, int productId, int amount)
+            throws UnknownProductException, UnsuppliedProductException,
+                   ProductNotInBasketException, InsufficientInventoryException {
+        return basket.update(getProduct(productId), amount);
+    }
+
+    /**
+     * Sets the split strategy of a basket.
+     * 
+     * @param basket the basket;
+     * @param strategy the strategy key;
+     */
+    void setSplitStrategy(Basket basket, String strategy) throws UnknownStrategyException {
+        basket.setSplitStrategy(StrategyCatalog.create(strategy));
+    }
+
+    /**
+     * Sets the shipping modality of a basket.
+     * 
+     * @param basket the basket;
+     * @param modality the modality name;
+     */
+    void setModality(Basket basket, String modality) throws UnknownShippingRateException {
+        basket.setModality(getShippingRate(modality));
+    }
+
+    /**
+     * Adds an extra service to a basket.
+     * 
+     * @param basket the basket;
+     * @param service the service key;
+     */
+    void addService(Basket basket, String service) throws UnknownServiceException {
+        basket.addService(ServiceCatalog.create(service));
+    }
+
+    // ---------------------------------------------------------------- purchases
+
+    /**
+     * Turns a basket into a purchase and records it. The purchase id is only
+     * used up if the checkout succeeds.
+     *
+     * @param basket the basket to check out;
+     * @return the new purchase;
+     * @throws InsufficientInventoryException if some product ran out (no effect);
+     */
+    Purchase checkout(Basket basket) throws InsufficientInventoryException {
+        Purchase purchase = basket.checkout(currentDate(), _nextPurchaseId);
+        _purchases.put(purchase.getId(), purchase);
+        _nextPurchaseId++;
+        return purchase;
+    }
+
+    /**
+     * Returns a purchase, given its id.
+     * 
+     * @param id the purchase id;
+     * @return the purchase;
+     * @throws UnknownPurchaseException if there is no such purchase;
      */
     Purchase getPurchase(int id) throws UnknownPurchaseException {
-        Purchase p = _purchases.get(id);
-        if (p == null) throw new UnknownPurchaseException(id);
-        return p;
+        Purchase purchase = _purchases.get(id);
+        if (purchase == null) {
+            throw new UnknownPurchaseException(id);
+        }
+        return purchase;
     }
 
     /**
-     * Returns a list of all purchases values.
+     * All purchases, sorted by id.
      * 
-     * @param
+     * @return the purchases;
      */
-    List<Purchase> getPurchases() { 
-        return List.copyOf(_purchases.values()); 
+    List<Purchase> getPurchases() {
+        return List.copyOf(_purchases.values());
     }
 }

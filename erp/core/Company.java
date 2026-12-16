@@ -19,7 +19,8 @@ public class Company implements Serializable {
     private final int _id;
     private final List<SuppliedProduct> _suppliedProducts = new ArrayList<>();
     private final List<Client> _clients = new ArrayList<>();
- 
+    private final List<Purchase> _purchases = new ArrayList<>();
+
     /**
      * Constructor class of a product.
      * @param name String containing the company name.
@@ -124,6 +125,16 @@ public class Company implements Serializable {
         if (!_clients.contains(client)) {
             _clients.add(client);
         }
+    }
+
+    /**
+     * Records the purchase made at this company.
+     * 
+     * @param purchase the new purchase;
+     */
+    void addPurchase(Purchase purchase) {
+        _purchases.add(purchase);
+        addClient(purchase.getClient());
     }
 }
  

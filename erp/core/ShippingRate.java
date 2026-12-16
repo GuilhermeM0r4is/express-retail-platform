@@ -1,24 +1,25 @@
 package erp.core;
- 
+
 import java.io.Serializable;
 import java.util.List;
- 
+
 /**
  * A shipping modality (NORMAL, EXPRESSO, ...): the name of a service level, with
  * a fee and a transport time. The values come from the import file (RATE lines)
  * and never from the code, so a new modality needs no code changes.
  */
 public class ShippingRate implements Serializable {
- 
+
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
- 
+
     private final String _modality;
     private final int _cost;
     private final int _shippingTime;
- 
+
     /**
      * Class constructor.
+     * 
      * @param modality the name of the modality (e.g. NORMAL).
      * @param cost the shipping fee, in euros.
      * @param shippingTime the transport time, in days.
@@ -28,31 +29,34 @@ public class ShippingRate implements Serializable {
         _cost = cost;
         _shippingTime = shippingTime;
     }
- 
+
     /**
      * Getter for the modality name.
+     * 
      * @return the modality name.
      */
     public String getModality() {
         return _modality;
     }
- 
+
     /**
      * Getter for the shipping fee.
-     * @return the fee.
+     * 
+     * @return the fee, in euros.
      */
     int getCost() {
         return _cost;
     }
- 
+
     /**
      * Getter for the transport time.
+     * 
      * @return the transport time, in days.
      */
     int getShippingTime() {
         return _shippingTime;
     }
- 
+
     /**
      * Builds the transport description used by baskets and orders: the modality
      * followed by the keys of the services, in the reverse order in which they
@@ -68,9 +72,10 @@ public class ShippingRate implements Serializable {
         }
         return sb.toString();
     }
- 
+
     /**
      * Returns the modality name.
+     * 
      * @return the modality name.
      */
     @Override
@@ -78,4 +83,3 @@ public class ShippingRate implements Serializable {
         return _modality;
     }
 }
- 
