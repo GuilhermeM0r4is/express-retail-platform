@@ -1,9 +1,11 @@
 package erp.app.client;
 
+import erp.app.exception.UnknownClientKeyException;
 import erp.core.ErpManager;
+import erp.core.exception.UnknownClientException;
+import pt.tecnico.uilib.forms.Form;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-import erp.app.client.Prompt;
 
 /**
  * Shows a client's pending notifications. Asks for the client's identifier and then
@@ -21,8 +23,8 @@ class DoShowClientNotifications extends Command<ErpManager> {
         String email = Form.requestString(Prompt.clientId());
         try {
             // only works if client does have notifications to show
-            for (Notification notification: _receiver.showClientNotifications(email)) {
-                _display.addLine(notification.toString());
+            for (String line: _receiver.showClientNotifications(email)) {
+                _display.addLine(line);
             }
             _display.display();
         } catch (UnknownClientException e) {

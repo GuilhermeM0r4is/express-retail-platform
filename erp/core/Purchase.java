@@ -48,7 +48,7 @@ public class Purchase implements Serializable {
 
     /**
      * Getter for the purchase id.
-     * 
+     *
      * @return the id;
      */
     public int getId() {
@@ -57,7 +57,7 @@ public class Purchase implements Serializable {
 
     /**
      * Getter for the purchase date.
-     * 
+     *
      * @return the date;
      */
     public int getDate() {
@@ -66,7 +66,7 @@ public class Purchase implements Serializable {
 
     /**
      * Getter for the client that made the purchase.
-     * 
+     *
      * @return the client;
      */
     public Client getClient() {
@@ -75,7 +75,7 @@ public class Purchase implements Serializable {
 
     /**
      * Getter for the purchase's company.
-     * 
+     *
      * @return the company;
      */
     public Company getCompany() {
@@ -84,7 +84,7 @@ public class Purchase implements Serializable {
 
     /**
      * Total cost of the items, over all orders.
-     * 
+     *
      * @return the items cost.
      */
     public double getItemsCost() {
@@ -97,7 +97,7 @@ public class Purchase implements Serializable {
 
     /**
      * Total cost of the orders (processing, shipping and services).
-     * 
+     *
      * @return the orders cost.
      */
     public double getOrdersCost() {
@@ -110,7 +110,7 @@ public class Purchase implements Serializable {
 
     /**
      * Total cost of the purchase (items plus orders).
-     * 
+     *
      * @return the total cost of the purchase.
      */
     public double getTotalCost() {
@@ -120,7 +120,7 @@ public class Purchase implements Serializable {
     /**
      * Short format:
      * id - email - idEmpresa - data - total itens - custo encomendas - custo total.
-     * 
+     *
      * @return the formatted string representation of the purchase.
      */
     @Override
@@ -134,7 +134,7 @@ public class Purchase implements Serializable {
     /**
      * Detailed format: the short format followed by every order in detail,
      * sorted by expected delivery date and then by first product id.
-     * 
+     *
      * @return the detailed representation of the purchase.
      */
     String toDetailedString() {
@@ -147,7 +147,7 @@ public class Purchase implements Serializable {
 
     /**
      * Checks all deliveries of this purchase.
-     * 
+     *
      * @param currentDate The current date to check for delivery;
      */
     public void checkDeliveries(int currentDate) {

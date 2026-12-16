@@ -30,7 +30,7 @@ public class Basket implements Serializable {
 
     /**
      * Class constructor.
-     * 
+     *
      * @param client the client that owns this basket.
      * @param company the company associated with this basket.
      */
@@ -41,7 +41,7 @@ public class Basket implements Serializable {
 
     /**
      * Getter for the id of the basket's company.
-     * 
+     *
      * @return the company id.
      */
     public int getCompanyId() {
@@ -94,7 +94,6 @@ public class Basket implements Serializable {
 
     /**
      * Sets the split strategy.
-     * 
      * @param strategy the new strategy.
      */
     void setSplitStrategy(SplitStrategy strategy) {
@@ -103,7 +102,6 @@ public class Basket implements Serializable {
 
     /**
      * Sets the shipping modality.
-     * 
      * @param modality the new modality.
      */
     void setModality(ShippingRate modality) {
@@ -112,7 +110,7 @@ public class Basket implements Serializable {
 
     /**
      * Adds an extra service (services may repeat).
-     * 
+     *
      * @param service the service to add.
      */
     void addService(ExtraService service) {
@@ -122,7 +120,7 @@ public class Basket implements Serializable {
     /**
      * Checks whether this basket is eligible for checkout: it has at least one
      * line and a modality was chosen.
-     * 
+     *
      * @return true if checkout is allowed, false otherwise.
      */
     public boolean canCheckout() {
@@ -131,7 +129,6 @@ public class Basket implements Serializable {
 
     /**
      * Total of the items at the company's current prices.
-     * 
      * @return the items cost.
      */
     double getItemsCost() {
@@ -145,31 +142,35 @@ public class Basket implements Serializable {
     /**
      * Transport description: SEM_TRANSPORTE while there is no modality,
      * otherwise the modality followed by the services (e.g. EXPRESSO+EMBRULHO).
-     * 
+     *
      * @return the transport description.
      */
     private String transportDescription() {
-        return _modality == null ? "SEM_TRANSPORTE" : _modality.describe(_services);
+        if (_modality != null) {
+            return _modality.describe(_services);
+        }
+
+        String description = "SEM TRANSPORTE";
+        for (int i = _services.size() - 1; i >= 0; i--) {
+            description += "+" + _services.get(i).getName();
+        }
+        return description;
     }
 
     /**
      * Returns the basket: a summary line, then one indented line per product:
      * email - idEmpresa - estratégia - transporte - preço total dos itens.
-     * 
      * @return the formatted string representation of the basket.
      */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(_client.getEmail()).append(" - ")
-          .append(_company.getId()).append(" - ")
-          .append(_splitStrategy).append(" - ")
-          .append(transportDescription()).append(" - ")
-          .append(String.format(Locale.US, "%.2f", getItemsCost()));
+        String result = _client.getEmail() + " - " + _company.getId() + " - " + _splitStrategy + " - "
+                      + transportDescription() + " - " + String.format(Locale.US, "%.2f", getItemsCost());
+
         for (BasketItem item : _items.values()) {
-            sb.append("\n  ").append(item);
+            result += "\n  " + item;
         }
-        return sb.toString();
+        return result;
     }
 
     /**

@@ -7,9 +7,7 @@ import java.nio.charset.StandardCharsets;
 
 import erp.core.exception.UnrecognizedEntryException;
 import erp.core.exception.UnknownProductException;
-import erp.core.exception.DuplicateProductException;
 import erp.core.exception.UnknownCompanyException;
-import erp.core.exception.DuplicateCompanyException;
 import erp.core.exception.InvalidClientException;
 import erp.core.exception.UnknownClientException;
 import erp.core.exception.DuplicateClientException;

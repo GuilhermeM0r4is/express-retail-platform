@@ -6,6 +6,8 @@ import erp.core.exception.UnavailableFileException;
 import pt.tecnico.uilib.forms.Form;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
+import java.io.IOException;
+import erp.core.exception.MissingFileAssociationException;
 
 /**
  * Replaces the current state of the application with the state previously saved to a
