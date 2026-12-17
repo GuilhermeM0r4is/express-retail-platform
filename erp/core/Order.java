@@ -50,7 +50,7 @@ public class Order implements Serializable {
 
     /**
      * The base delivery time of the order: the largest among its products.
-     * 
+     *
      * @return the base delivery time, in days.
      */
     int getBaseDeliveryTime() {
@@ -63,7 +63,7 @@ public class Order implements Serializable {
 
     /**
      * Total extra time added by the services.
-     * 
+     *
      * @return the extra time, in days.
      */
     private int getServicesTime() {
@@ -76,7 +76,7 @@ public class Order implements Serializable {
 
     /**
      * Sum of the costs of the lines of this order.
-     * 
+     *
      * @return the items cost.
      */
     double getItemsCost() {
@@ -89,7 +89,7 @@ public class Order implements Serializable {
 
     /**
      * Processing cost: 5 euros, or zero if the items are worth more than 50 euros.
-     * 
+     *
      * @return the processing cost.
      */
     int getProcessingCost() {
@@ -98,7 +98,7 @@ public class Order implements Serializable {
 
     /**
      * Cost of the order: processing, plus shipping, plus every extra service.
-     * 
+     *
      * @return the cost of the order.
      */
     double getCost() {
@@ -111,7 +111,7 @@ public class Order implements Serializable {
 
     /**
      * Getter for the expected delivery date.
-     * 
+     *
      * @return the expected delivery date.
      */
     public int getDeliveryDate() {
@@ -120,7 +120,7 @@ public class Order implements Serializable {
 
     /**
      * Whether the order has already been delivered.
-     * 
+     *
      * @return true if delivered.
      */
     public boolean isDelivered() {
@@ -129,7 +129,7 @@ public class Order implements Serializable {
 
     /**
      * Id of the product in the first line, used to break ties when sorting orders.
-     * 
+     *
      * @return the first product id.
      */
     int getFirstProductId() {
@@ -138,7 +138,7 @@ public class Order implements Serializable {
 
     /**
      * Header of the order: idCompra - transporte - data prevista - custo.
-     * 
+     *
      * @return the header.
      */
     private String header() {
@@ -149,34 +149,33 @@ public class Order implements Serializable {
     /**
      * Short format, also used by the notifications:
      * idCompra - transporte - data prevista - custo - ids dos produtos.
-     * 
+     *
      * @return the short representation of the order.
      */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(header());
+        String result = header();
         for (OrderItem item : _items) {
-            sb.append(" - ").append(item.getProductId());
+            result += " - " + item.getProductId();
         }
-        return sb.toString();
+        return result;
     }
 
     /**
      * Detailed format: the header followed by one indented line per product.
-     * 
      * @return the detailed representation of the order.
      */
     String toDetailedString() {
-        StringBuilder sb = new StringBuilder(header());
+        String result = header();
         for (OrderItem item : _items) {
-            sb.append("\n  ").append(item);
+            result += "\n  " + item;
         }
-        return sb.toString();
+        return result;
     }
 
     /**
      * Checks if the delivery generates a notification in currentDate.
-     * 
+     *
      * @param currentDate Actual system date;
      * @param client Client owner of the delivery in question;
      */

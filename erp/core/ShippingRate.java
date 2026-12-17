@@ -19,7 +19,7 @@ public class ShippingRate implements Serializable {
 
     /**
      * Class constructor.
-     * 
+     *
      * @param modality the name of the modality (e.g. NORMAL).
      * @param cost the shipping fee, in euros.
      * @param shippingTime the transport time, in days.
@@ -32,7 +32,7 @@ public class ShippingRate implements Serializable {
 
     /**
      * Getter for the modality name.
-     * 
+     *
      * @return the modality name.
      */
     public String getModality() {
@@ -41,7 +41,7 @@ public class ShippingRate implements Serializable {
 
     /**
      * Getter for the shipping fee.
-     * 
+     *
      * @return the fee, in euros.
      */
     int getCost() {
@@ -50,7 +50,7 @@ public class ShippingRate implements Serializable {
 
     /**
      * Getter for the transport time.
-     * 
+     *
      * @return the transport time, in days.
      */
     int getShippingTime() {
@@ -66,16 +66,16 @@ public class ShippingRate implements Serializable {
      * @return the transport description.
      */
     String describe(List<ExtraService> services) {
-        StringBuilder sb = new StringBuilder(_modality);
+        String result = _modality;
         for (int i = services.size() - 1; i >= 0; i--) {
-            sb.append('+').append(services.get(i).getName());
+            result += "+" + services.get(i).getName();
         }
-        return sb.toString();
+        return result;
     }
 
     /**
      * Returns the modality name.
-     * 
+     *
      * @return the modality name.
      */
     @Override

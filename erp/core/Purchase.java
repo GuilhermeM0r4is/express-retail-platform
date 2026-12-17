@@ -138,11 +138,11 @@ public class Purchase implements Serializable {
      * @return the detailed representation of the purchase.
      */
     String toDetailedString() {
-        StringBuilder sb = new StringBuilder(toString());
+        String result = toString();
         for (Order order : _orders) {
-            sb.append('\n').append(order.toDetailedString());
+            result += "\n" + order.toDetailedString();
         }
-        return sb.toString();
+        return result;
     }
 
     /**
