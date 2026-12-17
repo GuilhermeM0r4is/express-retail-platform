@@ -24,7 +24,6 @@ class DoCheckout extends BasketCommand {
     try {
       _display.popup(_manager.checkout(_receiver));
     } catch (InsufficientInventoryException e) {
-      // CHECK LATER o que a exception recebe
       throw new NotEnoughInventoryException(e.getProductId());
     }
   }

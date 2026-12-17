@@ -17,7 +17,7 @@ public class Order implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
-    /** Processing fee charged when the items are worth up to this value. */
+    // Processing fee charged when the items are worth up to this value
     private static final double FREE_PROCESSING_THRESHOLD = 50;
     private static final int PROCESSING_FEE = 5;
 
@@ -29,7 +29,7 @@ public class Order implements Serializable {
     private boolean _delivered = false;
 
     /**
-     * Class constructor. The delivery date is computed once, here.
+     * Class constructor. 
      *
      * @param purchaseId the id of the purchase this order belongs to.
      * @param purchaseDate the date of the purchase.
@@ -51,7 +51,7 @@ public class Order implements Serializable {
     /**
      * The base delivery time of the order: the largest among its products.
      *
-     * @return the base delivery time, in days.
+     * @return the base delivery time.
      */
     int getBaseDeliveryTime() {
         int max = 0;
@@ -64,7 +64,7 @@ public class Order implements Serializable {
     /**
      * Total extra time added by the services.
      *
-     * @return the extra time, in days.
+     * @return the extra time.
      */
     private int getServicesTime() {
         int total = 0;
@@ -147,7 +147,7 @@ public class Order implements Serializable {
     }
 
     /**
-     * Short format, also used by the notifications:
+     * This format is also used by notifications:
      * idCompra - transporte - data prevista - custo - ids dos produtos.
      *
      * @return the short representation of the order.
@@ -163,6 +163,7 @@ public class Order implements Serializable {
 
     /**
      * Detailed format: the header followed by one indented line per product.
+     * 
      * @return the detailed representation of the order.
      */
     String toDetailedString() {

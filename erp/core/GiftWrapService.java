@@ -6,7 +6,7 @@ public class GiftWrapService extends ExtraService {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
-    /** Class constructor. */
+    // class constructor
     public GiftWrapService() {
         super("EMBRULHO", 2, 1);
     }

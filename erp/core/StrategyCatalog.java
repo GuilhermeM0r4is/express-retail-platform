@@ -1,7 +1,6 @@
 package erp.core;
 
 import erp.core.exception.UnknownStrategyException;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +8,7 @@ import java.util.function.Supplier;
 
 /**
  * The split strategies the system offers, by key. Adding a strategy is one new
- * subclass of SplitStrategy plus one register(...) line here.
+ * subclass of SplitStrategy.
  */
 final class StrategyCatalog {
 
@@ -20,7 +19,7 @@ final class StrategyCatalog {
         register(DeliveryTimeStrategy::new);
     }
 
-    /** No instances: this is a utility class. */
+    // No instances: this is a utility class
     private StrategyCatalog() { }
 
     /**
@@ -44,7 +43,7 @@ final class StrategyCatalog {
     /**
      * Creates the strategy with the given key.
      * 
-     * @param key the strategy key (e.g. PRAZO).
+     * @param key the strategy key.
      * @return a new instance of the strategy.
      * @throws UnknownStrategyException if there is no strategy with that key.
      */

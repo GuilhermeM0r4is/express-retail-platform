@@ -7,9 +7,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * The extra services the system offers, by key. Adding a new service is one
- * new subclass of ExtraService plus one register(...) line here: neither the
- * orders nor the existing services change.
+ * The extra services the system offers, by key. 
+ * Adding a new service is one new subclass of ExtraService.
  *
  * The catalog is static (it is code, not state), so it is not serialized and is
  * always available after loading a saved file.
@@ -47,7 +46,7 @@ final class ServiceCatalog {
     /**
      * Creates the service with the given key.
      * 
-     * @param key the service key (e.g. EMBRULHO).
+     * @param key the service key 
      * @return a new instance of the service.
      * @throws UnknownServiceException if there is no service with that key.
      */

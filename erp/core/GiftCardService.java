@@ -6,7 +6,7 @@ public class GiftCardService extends ExtraService {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
-    /** Class constructor. */
+    // class constructor
     public GiftCardService() {
         super("CARTAO_OFERTA", 1, 0);
     }

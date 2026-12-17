@@ -30,7 +30,8 @@ public enum ProductSearchCriterion {
      * Returns the names of the criterions without having to make big changes in
      * Erp or ErpManager, returning a String with all the options to be used and later
      * on added and switched.
-     * @returns String[] with all the criterion options;
+     * 
+     * @param returns String[] with all the criterion options;
      */
     public static String[] optionNames() {
         ProductSearchCriterion[] values = values();

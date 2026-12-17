@@ -10,7 +10,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
-// Basket, now finally done (hopefully compiles)
 /**
  * A client's shopping basket at one company: what it intends to buy, and how it
  * wants the purchase split and shipped. Until checkout, the basket has no effect
@@ -94,6 +93,7 @@ public class Basket implements Serializable {
 
     /**
      * Sets the split strategy.
+     * 
      * @param strategy the new strategy.
      */
     void setSplitStrategy(SplitStrategy strategy) {
@@ -102,6 +102,7 @@ public class Basket implements Serializable {
 
     /**
      * Sets the shipping modality.
+     * 
      * @param modality the new modality.
      */
     void setModality(ShippingRate modality) {
@@ -129,6 +130,7 @@ public class Basket implements Serializable {
 
     /**
      * Total of the items at the company's current prices.
+     * 
      * @return the items cost.
      */
     double getItemsCost() {
@@ -141,7 +143,7 @@ public class Basket implements Serializable {
 
     /**
      * Transport description: SEM_TRANSPORTE while there is no modality,
-     * otherwise the modality followed by the services (e.g. EXPRESSO+EMBRULHO).
+     * otherwise the modality followed by the services (like EXPRESSO+EMBRULHO).
      *
      * @return the transport description.
      */
@@ -160,6 +162,7 @@ public class Basket implements Serializable {
     /**
      * Returns the basket: a summary line, then one indented line per product:
      * email - idEmpresa - estratégia - transporte - preço total dos itens.
+     * 
      * @return the formatted string representation of the basket.
      */
     @Override

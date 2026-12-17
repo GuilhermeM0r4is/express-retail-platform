@@ -17,7 +17,7 @@ public class Purchase implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
-    /** Orders by expected delivery date, then by the first product id. */
+    // Orders by expected delivery date, then by the first product id
     private static final Comparator<Order> DISPLAY_ORDER =
             Comparator.comparingInt(Order::getDeliveryDate)
                       .thenComparingInt(Order::getFirstProductId);
@@ -96,7 +96,7 @@ public class Purchase implements Serializable {
     }
 
     /**
-     * Total cost of the orders (processing, shipping and services).
+     * Total cost of the orders.
      *
      * @return the orders cost.
      */
@@ -109,7 +109,7 @@ public class Purchase implements Serializable {
     }
 
     /**
-     * Total cost of the purchase (items plus orders).
+     * Total cost of the purchase (items + orders).
      *
      * @return the total cost of the purchase.
      */
@@ -118,7 +118,7 @@ public class Purchase implements Serializable {
     }
 
     /**
-     * Short format:
+     * Format:
      * id - email - idEmpresa - data - total itens - custo encomendas - custo total.
      *
      * @return the formatted string representation of the purchase.
@@ -132,7 +132,7 @@ public class Purchase implements Serializable {
     }
 
     /**
-     * Detailed format: the short format followed by every order in detail,
+     * Detailed format: the previous format followed by every order in detail,
      * sorted by expected delivery date and then by first product id.
      *
      * @return the detailed representation of the purchase.

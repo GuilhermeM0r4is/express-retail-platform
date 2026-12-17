@@ -20,9 +20,9 @@ public abstract class ExtraService implements Serializable {
     /**
      * Class constructor, used by the concrete services.
      * 
-     * @param name the unique key of the service (e.g. EMBRULHO).
+     * @param name the unique key of the service.
      * @param cost the extra cost, in euros.
-     * @param processingTime the extra time, in days.
+     * @param processingTime the extra time.
      */
     protected ExtraService(String name, int cost, int processingTime) {
         _name = name;
@@ -42,7 +42,7 @@ public abstract class ExtraService implements Serializable {
     /**
      * Extra cost this service adds to an order. Subclasses may override it.
      * 
-     * @return the extra cost, in euros.
+     * @return the extra cost.
      */
     int getCost() {
         return _cost;
@@ -51,7 +51,7 @@ public abstract class ExtraService implements Serializable {
     /**
      * Extra time this service adds to an order. Subclasses may override it.
      * 
-     * @return the extra time, in days.
+     * @return the extra time.
      */
     int getProcessingTime() {
         return _processingTime;

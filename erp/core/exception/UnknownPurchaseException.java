@@ -1,6 +1,6 @@
 package erp.core.exception;
  
-/** Thrown when there is no purchase with the given id. */
+// Thrown when there is no purchase with the given id
 public class UnknownPurchaseException extends Exception {
  
     @java.io.Serial
@@ -10,6 +10,7 @@ public class UnknownPurchaseException extends Exception {
  
     /**
      * Class constructor.
+     * 
      * @param id the unknown purchase id.
      */
     public UnknownPurchaseException(int id) {
@@ -19,6 +20,7 @@ public class UnknownPurchaseException extends Exception {
  
     /**
      * Getter for the unknown id.
+     * 
      * @return the id.
      */
     public int getId() {

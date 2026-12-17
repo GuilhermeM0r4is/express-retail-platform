@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 
 /**
  * Base of the commands of the basket menu: they act <em>on a basket</em> (the
- * receiver), but still reach the domain through the façade.
+ * receiver), but still reach the domain through the facade.
  */
 abstract class BasketCommand extends Command<Basket> {
 
@@ -29,7 +29,7 @@ abstract class BasketCommand extends Command<Basket> {
     _manager = manager;
   }
   
-  /** The option array for a form field, from a list of keys given by the façade. */
+  // The option array for a form field, from a list of keys given by the facade
   protected static String[] options(java.util.List<String> keys) {
     return keys.toArray(new String[0]);
   }

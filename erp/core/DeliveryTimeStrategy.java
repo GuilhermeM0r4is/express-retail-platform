@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * PRAZO: lines whose product has a base delivery time up to the average go
+ * Delivery Time Strategy lines whose product has a base delivery time up to the average go
  * together in one order; each line above the average goes in its own order.
  */
 public class DeliveryTimeStrategy extends SplitStrategy {
@@ -36,7 +36,7 @@ public class DeliveryTimeStrategy extends SplitStrategy {
                 groups.add(alone);
             }
         }
-        if (!together.isEmpty()) {     // never empty in practice: the minimum is <= average
+        if (!together.isEmpty()) {     // never empty in practice, the minimum is <= average
             groups.add(together);
         }
         return groups;

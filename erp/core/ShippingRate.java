@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * A shipping modality (NORMAL, EXPRESSO, ...): the name of a service level, with
- * a fee and a transport time. The values come from the import file (RATE lines)
+ * a fee and a transport time. The values come from the import file 
  * and never from the code, so a new modality needs no code changes.
  */
 public class ShippingRate implements Serializable {
@@ -20,7 +20,7 @@ public class ShippingRate implements Serializable {
     /**
      * Class constructor.
      *
-     * @param modality the name of the modality (e.g. NORMAL).
+     * @param modality the name of the modality.
      * @param cost the shipping fee, in euros.
      * @param shippingTime the transport time, in days.
      */
@@ -42,7 +42,7 @@ public class ShippingRate implements Serializable {
     /**
      * Getter for the shipping fee.
      *
-     * @return the fee, in euros.
+     * @return the fee.
      */
     int getCost() {
         return _cost;
@@ -51,7 +51,7 @@ public class ShippingRate implements Serializable {
     /**
      * Getter for the transport time.
      *
-     * @return the transport time, in days.
+     * @return the transport time.
      */
     int getShippingTime() {
         return _shippingTime;
@@ -60,7 +60,7 @@ public class ShippingRate implements Serializable {
     /**
      * Builds the transport description used by baskets and orders: the modality
      * followed by the keys of the services, in the reverse order in which they
-     * were added (e.g. EXPRESSO+EMBRULHO+CARTAO_OFERTA).
+     * were added (like EXPRESSO+EMBRULHO+CARTAO_OFERTA).
      *
      * @param services the services, in the order they were added.
      * @return the transport description.

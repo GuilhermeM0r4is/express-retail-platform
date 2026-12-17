@@ -3,7 +3,9 @@ package erp.core;
 import java.util.ArrayList;
 import java.util.List;
 
-// UNICA: every line goes in a single order
+/**
+ * Single order strategy makes every line go in a single order.
+ */
 public class SingleOrderStrategy extends SplitStrategy {
 
     @java.io.Serial

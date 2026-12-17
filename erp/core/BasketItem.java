@@ -18,6 +18,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Class constructor.
+     * 
      * @param supplied the company's supply entry for the product.
      * @param quantity the initial quantity of the item.
      */
@@ -28,6 +29,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Getter for the company's supply entry of this item.
+     * 
      * @return the supplied product.
      */
     SuppliedProduct getSupplied() {
@@ -36,6 +38,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Getter for the product of this item.
+     * 
      * @return the product.
      */
     Product getProduct() {
@@ -44,6 +47,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Getter for the item quantity.
+     * 
      * @return the quantity.
      */
     int getQuantity() {
@@ -52,6 +56,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Updates the item quantity by adding the given delta.
+     * 
      * @param q the quantity delta to add (may be positive or negative).
      * @return the updated quantity.
      */
@@ -62,6 +67,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Checks whether the company still has enough units for this item.
+     * 
      * Used at checkout, since the basket never reserves inventory.
      * @return true if the company has at least the quantity in the basket.
      */
@@ -71,6 +77,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Current selling price of the product at the basket's company.
+     * 
      * @return the unit price (already rounded by SuppliedProduct).
      */
     double getUnitPrice() {
@@ -79,6 +86,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Computes the total cost of this item (unit price multiplied by quantity).
+     * 
      * @return the total cost of the item.
      */
     double getCost() {
@@ -87,6 +95,7 @@ public class BasketItem implements Serializable {
 
     /**
      * Returns a string representation of the item formatted as:
+     * 
      * id - name - quantity - unit price - cost.
      * @return the formatted string representation of the basket item.
      */

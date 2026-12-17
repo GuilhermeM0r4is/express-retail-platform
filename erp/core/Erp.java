@@ -384,7 +384,7 @@ class Erp implements Serializable {
     // ---------------------------------------------------------------- shipping rates
 
     /**
-     * Registers (or redefines) a shipping modality.
+     * Registers, or redefines, a shipping modality.
      *
      * @param modality the name of the modality;
      * @param cost the shipping fee;
@@ -490,7 +490,7 @@ class Erp implements Serializable {
      *
      * @param basket the basket to check out;
      * @return the new purchase;
-     * @throws InsufficientInventoryException if some product ran out (no effect);
+     * @throws InsufficientInventoryException if some product ran out.
      */
     Purchase checkout(Basket basket) throws InsufficientInventoryException {
         Purchase purchase = basket.checkout(currentDate(), _nextPurchaseId);

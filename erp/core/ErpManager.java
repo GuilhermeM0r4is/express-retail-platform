@@ -320,7 +320,7 @@ public class ErpManager {
         _erp.setModified(true);
     }
 
-    /** Returns the current date. */
+    // Returns the current date
     public int currentDate() {
         return _erp.currentDate();
     }
@@ -336,11 +336,11 @@ public class ErpManager {
     }
 
     /**
-     * Registers a shipping modality (used by the Parser for RATE lines).
+     * Registers a shipping modality.
      * 
      * @param modality the name of the modality;
      * @param cost the shipping fee;
-     * @param days the transport time, in days;
+     * @param days the transport time.
      */
     void registerShippingRate(String modality, int cost, int days) {
         _erp.registerShippingRate(modality, cost, days);
@@ -426,7 +426,7 @@ public class ErpManager {
     }
 
     /**
-     * Shows a basket: its summary line followed by its lines.
+     * Shows a basket.
      * 
      * @param basket the basket;
      * @return the basket in text form;
@@ -440,7 +440,7 @@ public class ErpManager {
      * 
      * @param basket the basket;
      * @return the new purchase, in the detailed format;
-     * @throws InsufficientInventoryException if some product ran out (no effect);
+     * @throws InsufficientInventoryException if some product ran out.
      */
     public String checkout(Basket basket) throws InsufficientInventoryException {
         Purchase purchase = _erp.checkout(basket);
@@ -462,7 +462,7 @@ public class ErpManager {
     }
 
     /**
-     * Shows all purchases, sorted by id, in the short format.
+     * Shows all purchases, sorted by id, in the normal format.
      * 
      * @return the purchases;
      */

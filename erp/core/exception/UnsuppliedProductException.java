@@ -1,6 +1,6 @@
 package erp.core.exception;
 
-/** A empresa não disponibiliza o produto. */
+// The company does not offer this product
 public class UnsuppliedProductException extends Exception {
 
     @java.io.Serial
@@ -9,7 +9,8 @@ public class UnsuppliedProductException extends Exception {
     private final int _productId;
 
     /**
-     * Class constructor.
+     * Class constructor
+     * 
      * @param productId the id of the product.
      */
     public UnsuppliedProductException(int productId) {
@@ -19,6 +20,7 @@ public class UnsuppliedProductException extends Exception {
 
     /**
      * Getter for the product id.
+     * 
      * @return the product id.
      */
     public int getProductId() {

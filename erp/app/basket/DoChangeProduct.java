@@ -37,7 +37,6 @@ class DoChangeProduct extends BasketCommand {
     } catch (UnknownProductException e) {
       throw new UnknownProductKeyException(productId);
     } catch (UnsuppliedProductException e) {
-      // CHECK LATER o que a exception recebe
       throw new ProductNotSuppliedException(_receiver.getCompanyId(), productId);
     } catch (ProductNotInBasketException e) {
       _display.popup(Message.productNotInBasket(productId));

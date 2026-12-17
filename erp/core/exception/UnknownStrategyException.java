@@ -1,6 +1,6 @@
 package erp.core.exception;
 
-/** Thrown when a key does not match any known entity of this kind. */
+// Thrown when a key does not match any known entity of this kind
 public class UnknownStrategyException extends Exception {
 
     @java.io.Serial
@@ -10,6 +10,7 @@ public class UnknownStrategyException extends Exception {
 
     /**
      * Class constructor.
+     * 
      * @param key the unknown key.
      */
     public UnknownStrategyException(String key) {
@@ -19,6 +20,7 @@ public class UnknownStrategyException extends Exception {
 
     /**
      * Getter for the unknown key.
+     * 
      * @return the key.
      */
     public String getKey() {
