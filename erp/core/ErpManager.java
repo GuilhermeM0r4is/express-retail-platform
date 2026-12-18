@@ -44,9 +44,6 @@ public class ErpManager {
     **/
     public void save() throws MissingFileAssociationException, IOException {
 
-        if (!isModified()) {    //nothing to save
-            return;
-        }
         if (!hasFileAssociation()) {
             throw new MissingFileAssociationException();
         }
@@ -337,7 +334,7 @@ public class ErpManager {
 
     /**
      * Registers a shipping modality.
-     * 
+     *
      * @param modality the name of the modality;
      * @param cost the shipping fee;
      * @param days the transport time.
@@ -351,7 +348,7 @@ public class ErpManager {
 
     /**
      * The split strategies a basket can use.
-     * 
+     *
      * @return the strategy keys;
      */
     public List<String> splitStrategies() {
@@ -360,7 +357,7 @@ public class ErpManager {
 
     /**
      * The modalities with a rate defined.
-     * 
+     *
      * @return the modality names;
      */
     public List<String> modalities() {
@@ -369,7 +366,7 @@ public class ErpManager {
 
     /**
      * The extra services a basket can add.
-     * 
+     *
      * @return the service keys;
      */
     public List<String> services() {
@@ -394,7 +391,7 @@ public class ErpManager {
 
     /**
      * Sets the split strategy of a basket.
-     * 
+     *
      * @param basket the basket;
      * @param strategy the strategy key;
      */
@@ -405,7 +402,7 @@ public class ErpManager {
 
     /**
      * Sets the shipping modality of a basket.
-     * 
+     *
      * @param basket the basket;
      * @param modality the modality name;
      */
@@ -416,7 +413,7 @@ public class ErpManager {
 
     /**
      * Adds an extra service to a basket.
-     * 
+     *
      * @param basket the basket;
      * @param service the service key;
      */
@@ -427,7 +424,7 @@ public class ErpManager {
 
     /**
      * Shows a basket.
-     * 
+     *
      * @param basket the basket;
      * @return the basket in text form;
      */
@@ -437,7 +434,7 @@ public class ErpManager {
 
     /**
      * Turns a basket into a purchase.
-     * 
+     *
      * @param basket the basket;
      * @return the new purchase, in the detailed format;
      * @throws InsufficientInventoryException if some product ran out.
@@ -452,7 +449,7 @@ public class ErpManager {
 
     /**
      * Shows a purchase in detail, with its orders.
-     * 
+     *
      * @param id the purchase id;
      * @return the purchase in the detailed format;
      * @throws UnknownPurchaseException if there is no such purchase;
@@ -463,7 +460,7 @@ public class ErpManager {
 
     /**
      * Shows all purchases, sorted by id, in the normal format.
-     * 
+     *
      * @return the purchases;
      */
     public List<String> showPurchases() {

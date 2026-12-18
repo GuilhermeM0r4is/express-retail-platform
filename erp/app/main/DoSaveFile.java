@@ -22,9 +22,6 @@ class DoSaveFile extends Command<ErpManager> {
 
     @Override
     protected final void execute() throws CommandException {
-        if (!_receiver.isModified()) {
-            return;
-        }
         try {
             try {
                 _receiver.save();
